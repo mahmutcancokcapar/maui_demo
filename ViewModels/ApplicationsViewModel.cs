@@ -17,6 +17,20 @@ public sealed partial class ApplicationsViewModel : BaseViewModel
     [ObservableProperty]
     private string _activeFilter = "All";
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsSearchHidden))]
+    private bool _isSearchVisible;
+
+    public bool IsSearchHidden => !IsSearchVisible;
+
+    [RelayCommand]
+    private void ToggleSearch()
+    {
+        IsSearchVisible = !IsSearchVisible;
+        if (!IsSearchVisible)
+            SearchText = string.Empty;
+    }
+
     public ObservableCollection<PermitApplication> Applications { get; } = new();
 
     public ApplicationsViewModel(IApplicationService applicationService)

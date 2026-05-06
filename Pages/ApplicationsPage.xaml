@@ -9,23 +9,66 @@
 
     <Grid RowDefinitions="Auto,Auto,*">
 
-        <VerticalStackLayout Grid.Row="0" BackgroundColor="{StaticResource NavyPrimary}" Padding="16,36,16,10" Spacing="6">
-            <Label Text="Applications" FontFamily="OpenSansSemibold" FontSize="17" TextColor="{StaticResource TextOnDark}" />
-            <Border BackgroundColor="#1A3A5C" StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="10,0" HeightRequest="36">
-                <SearchBar
-                    Text="{Binding SearchText}"
-                    Placeholder="Search reference, company, block..."
-                    PlaceholderColor="#64748B"
-                    TextColor="{StaticResource TextOnDark}"
-                    BackgroundColor="Transparent"
-                    FontSize="12"
-                    HeightRequest="36" />
+        <Grid Grid.Row="0" BackgroundColor="{StaticResource NavyPrimary}" Padding="16,36,16,10" RowDefinitions="Auto" ColumnDefinitions="*,Auto">
+            <!-- Normal header: title + search icon -->
+            <Label Grid.Column="0"
+                Text="Applications"
+                FontFamily="OpenSansSemibold" FontSize="17"
+                TextColor="{StaticResource TextOnDark}"
+                VerticalOptions="Center"
+                IsVisible="{Binding IsSearchHidden}" />
+            <Button Grid.Column="1"
+                Text="⌕"
+                FontSize="20"
+                BackgroundColor="Transparent"
+                TextColor="{StaticResource TextOnDark}"
+                Padding="8,0"
+                HeightRequest="36"
+                Command="{Binding ToggleSearchCommand}"
+                IsVisible="{Binding IsSearchHidden}" />
+
+            <!-- Search active: back + entry -->
+            <Border Grid.Column="0" Grid.ColumnSpan="2"
+                BackgroundColor="#1A3A5C"
+                StrokeShape="RoundRectangle 8"
+                Stroke="Transparent"
+                Padding="0,0,0,0"
+                HeightRequest="36"
+                IsVisible="{Binding IsSearchVisible}">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Button Grid.Column="0"
+                        Text="←"
+                        FontSize="16"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource TextOnDark}"
+                        Padding="8,0"
+                        HeightRequest="36"
+                        Command="{Binding ToggleSearchCommand}" />
+                    <Entry Grid.Column="1"
+                        Text="{Binding SearchText}"
+                        Placeholder="Search reference, company, block..."
+                        PlaceholderColor="#64748B"
+                        TextColor="{StaticResource TextOnDark}"
+                        BackgroundColor="Transparent"
+                        FontSize="13"
+                        VerticalOptions="Center" />
+                    <Button Grid.Column="2"
+                        Text="✕"
+                        FontSize="13"
+                        BackgroundColor="Transparent"
+                        TextColor="#64748B"
+                        Padding="8,0"
+                        HeightRequest="36"
+                        Command="{Binding ToggleSearchCommand}"
+                        IsVisible="{Binding IsSearchVisible}" />
+                </Grid>
             </Border>
-        </VerticalStackLayout>
+        </Grid>
 
         <VerticalStackLayout Grid.Row="1" BackgroundColor="{StaticResource SurfaceCard}" Spacing="0">
+            <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
             <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                <HorizontalStackLayout Padding="14,8" Spacing="6">
+                <HorizontalStackLayout Padding="14,7" Spacing="6">
                     <Button Text="All" Command="{Binding SetFilterCommand}" CommandParameter="All"
                         BackgroundColor="{Binding ActiveFilter, Converter={StaticResource FilterChipBgConverter}, ConverterParameter='All'}"
                         TextColor="{Binding ActiveFilter, Converter={StaticResource FilterChipTextConverter}, ConverterParameter='All'}"
@@ -63,7 +106,7 @@
 
         <Grid Grid.Row="2">
 
-            <CollectionView ItemsSource="{Binding Applications}" SelectionMode="None" Margin="0,8,0,0">
+            <CollectionView ItemsSource="{Binding Applications}" SelectionMode="None">
                 <CollectionView.Footer>
                     <BoxView HeightRequest="80" BackgroundColor="Transparent" />
                 </CollectionView.Footer>
@@ -79,7 +122,8 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <VerticalStackLayout BackgroundColor="{StaticResource SurfaceCard}">
-                            <Grid Padding="16,12" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="3">
+                            <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
+                            <Grid Padding="16,11" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="3">
                                 <Grid.GestureRecognizers>
                                     <TapGestureRecognizer
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ApplicationsViewModel}}, Path=SelectApplicationCommand}"
@@ -87,17 +131,12 @@
                                 </Grid.GestureRecognizers>
                                 <Label Grid.Row="0" Grid.Column="0"
                                     Text="{Binding ReferenceNumber}"
-                                    FontFamily="OpenSansSemibold" FontSize="14"
+                                    FontFamily="OpenSansSemibold" FontSize="13"
                                     TextColor="{StaticResource TextPrimary}" />
-                                <Border Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
-                                    BackgroundColor="{Binding Status, Converter={StaticResource StatusToBgColorConverter}}"
-                                    StrokeShape="RoundRectangle 10" Stroke="Transparent"
-                                    Padding="8,3" VerticalOptions="Start">
-                                    <Label
-                                        Text="{Binding Status, Converter={StaticResource StatusToStringConverter}}"
-                                        TextColor="{Binding Status, Converter={StaticResource StatusToColorConverter}}"
-                                        FontFamily="OpenSansSemibold" FontSize="10" />
-                                </Border>
+                                <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Grid.RowSpan="2" VerticalOptions="Start" Spacing="4" Margin="0,1,0,0">
+                                    <Ellipse WidthRequest="7" HeightRequest="7" Fill="{Binding Status, Converter={StaticResource StatusToColorConverter}}" VerticalOptions="Center" />
+                                    <Label Text="{Binding Status, Converter={StaticResource StatusToStringConverter}}" TextColor="{Binding Status, Converter={StaticResource StatusToColorConverter}}" FontFamily="OpenSansSemibold" FontSize="11" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
                                 <Label Grid.Row="1" Grid.Column="0"
                                     Text="{Binding CompanyName}"
                                     FontSize="12" TextColor="{StaticResource TextSecondary}" />
@@ -107,7 +146,6 @@
                                     <Label Text="{Binding Type, Converter={StaticResource PermitTypeToStringConverter}}" FontSize="11" TextColor="{StaticResource TextMuted}" />
                                 </HorizontalStackLayout>
                             </Grid>
-                            <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,0,0,0" />
                         </VerticalStackLayout>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
