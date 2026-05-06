@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>maui_demo.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="coverlet.collector" Version="6.0.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- Link shared source files from the main project (no MAUI deps) -->
+  <ItemGroup>
+    <Compile Include="..\Models\AppUser.cs" Link="Models\AppUser.cs" />
+    <Compile Include="..\Models\ApplicationStatus.cs" Link="Models\ApplicationStatus.cs" />
+    <Compile Include="..\Models\DashboardStats.cs" Link="Models\DashboardStats.cs" />
+    <Compile Include="..\Models\PermitApplication.cs" Link="Models\PermitApplication.cs" />
+    <Compile Include="..\Services\IApplicationService.cs" Link="Services\IApplicationService.cs" />
+    <Compile Include="..\Services\MockApplicationService.cs" Link="Services\MockApplicationService.cs" />
+    <Compile Include="..\Services\PermitApplicationFilter.cs" Link="Services\PermitApplicationFilter.cs" />
+  </ItemGroup>
+
+</Project>

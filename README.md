@@ -6,23 +6,11 @@ This project was built as a portfolio demonstration of production-level .NET MAU
 
 ---
 
-## Screenshots
-
-| Login | Dashboard | Applications |
-|---|---|---|
-| Navy branded login with credential validation | Live statistics cards + recent activity feed | Searchable, filterable permit list with status badges |
-
-| Application Detail | New Application | Profile |
-|---|---|---|
-| 4-stage step tracker showing regulatory progress | Multi-step form with type selection and field validation | User profile with department and role information |
-
----
-
 ## Features
 
 - **Login screen** with mock credential validation and loading state
 - **Dashboard** with live statistics (active permits, pending review, approved, rejected) and a recent applications feed
-- **Application list** with full-text search across reference number, company name, and block number, plus single-tap status filter chips
+- **Application list** with full-text search across reference number, company name, and block number, plus single-tap status filter chips and inline dot status indicators
 - **Application detail** with a custom 4-stage `StepTrackerView` control reflecting real regulatory workflow stages: Submitted → Under Review → Authority Approval → License Issued
 - **Multi-step new application form** with permit type selection, block/location entry, and a review summary before submission
 - **Profile page** with user information and sign-out flow
@@ -135,19 +123,19 @@ dotnet workload install maui
 
 ```bash
 # Android
-dotnet build -f net10.0-android
+dotnet build maui_demo.csproj -f net10.0-android
 
 # iOS (macOS only)
-dotnet build -f net10.0-ios
+dotnet build maui_demo.csproj -f net10.0-ios
 
 # Windows
-dotnet build -f net10.0-windows10.0.19041.0
+dotnet build maui_demo.csproj -f net10.0-windows10.0.19041.0
 ```
 
 ### Run on Android Emulator
 
 ```bash
-dotnet build -t:Run -f net10.0-android
+dotnet build maui_demo.csproj -t:Run -f net10.0-android
 ```
 
 ### Demo Credentials
@@ -169,7 +157,30 @@ Password: password123
 
 ---
 
-## What a Real Implementation Would Add
+## Testing
+
+The project includes a standalone xUnit test suite (`maui_demo.Tests`) targeting `net10.0` — no MAUI toolchain, no emulator required.
+
+```bash
+dotnet test maui_demo.Tests
+```
+
+**Test coverage:**
+
+| Class | Tests | What is verified |
+|---|---|---|
+| `ApplicationFilterTests` | 5 | Search (case-insensitive), status filter, combined filter, no-op |
+| `MockApplicationServiceTests` | 3 | `GetStatsAsync` counters, `SubmitApplicationAsync` returns correct record |
+| `NewApplicationStepTests` | 4 | Multi-step form `CanGoNext` rules, `SelectedTypeDisplayName` display strings |
+| `GoldenApplicationDataTests` | 3 | Seed data reference numbers, record count, status distribution |
+
+**Architecture note:** Filter logic lives in `Services/PermitApplicationFilter.cs` — a pure static class with no MAUI dependencies. `ApplicationsViewModel` delegates to it, which means the business rule "search + status filter" is testable without instantiating a Shell or any platform renderer. This is the same separation that would be preserved if the service layer were replaced with a real REST backend.
+
+**Golden tests** lock the canonical demo data set. Any accidental change to `MockApplicationService` (wrong reference number, reordered records, status mismatch) is caught before it surfaces in a review session.
+
+---
+
+
 
 This demo intentionally excludes backend integration to keep the focus on UI and architecture quality. A production build would include:
 

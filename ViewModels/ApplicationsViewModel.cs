@@ -69,26 +69,7 @@ public sealed partial class ApplicationsViewModel : BaseViewModel
 
     private void ApplyFilter()
     {
-        var filtered = _allApplications.AsEnumerable();
-
-        if (!string.IsNullOrWhiteSpace(SearchText))
-        {
-            var term = SearchText.Trim().ToLower();
-            filtered = filtered.Where(a =>
-                a.ReferenceNumber.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                a.CompanyName.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                a.BlockNumber.Contains(term, StringComparison.OrdinalIgnoreCase));
-        }
-
-        filtered = ActiveFilter switch
-        {
-            "Submitted" => filtered.Where(a => a.Status == ApplicationStatus.Submitted),
-            "Under Review" => filtered.Where(a => a.Status == ApplicationStatus.UnderReview),
-            "Authority Approval" => filtered.Where(a => a.Status == ApplicationStatus.AuthorityApproval),
-            "Issued" => filtered.Where(a => a.Status == ApplicationStatus.Issued),
-            "Rejected" => filtered.Where(a => a.Status == ApplicationStatus.Rejected),
-            _ => filtered
-        };
+        var filtered = PermitApplicationFilter.Filter(_allApplications, SearchText, ActiveFilter);
 
         Applications.Clear();
         foreach (var app in filtered)
