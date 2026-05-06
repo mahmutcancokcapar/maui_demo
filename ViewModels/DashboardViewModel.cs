@@ -37,6 +37,8 @@ public sealed partial class DashboardViewModel : BaseViewModel
 
         try
         {
+            await Task.Delay(650);
+
             var user = await _applicationService.GetCurrentUserAsync();
             WelcomeMessage = $"Welcome, {user.FullName}";
             UserRole = user.Role;

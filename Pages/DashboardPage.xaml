@@ -1,15 +1,17 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="maui_demo.Pages.DashboardPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:maui_demo.ViewModels"
+    xmlns:controls="clr-namespace:maui_demo.Controls"
     Shell.NavBarIsVisible="False"
     BackgroundColor="{StaticResource SurfaceCard}">
 
     <ScrollView>
         <VerticalStackLayout Spacing="0">
 
+            <!-- Header -->
             <Grid BackgroundColor="{StaticResource NavyPrimary}" Padding="16,36,16,14">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -25,62 +27,131 @@
 
             <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
 
-            <Grid BackgroundColor="{StaticResource SurfaceCard}" ColumnDefinitions="*,1,*,1,*,1,*" Padding="0,14">
-                <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="2">
-                    <Label Text="{Binding Stats.ActivePermits}" FontFamily="OpenSansSemibold" FontSize="22" TextColor="{StaticResource AccentAmber}" HorizontalOptions="Center" />
-                    <Label Text="Active" FontSize="11" TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center" />
-                </VerticalStackLayout>
-                <BoxView Grid.Column="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="0,6" />
-                <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" Spacing="2">
-                    <Label Text="{Binding Stats.PendingReview}" FontFamily="OpenSansSemibold" FontSize="22" TextColor="{StaticResource StatusUnderReview}" HorizontalOptions="Center" />
-                    <Label Text="Pending" FontSize="11" TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center" />
-                </VerticalStackLayout>
-                <BoxView Grid.Column="3" BackgroundColor="{StaticResource SurfaceDivider}" Margin="0,6" />
-                <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center" Spacing="2">
-                    <Label Text="{Binding Stats.Approved}" FontFamily="OpenSansSemibold" FontSize="22" TextColor="{StaticResource StatusIssued}" HorizontalOptions="Center" />
-                    <Label Text="Approved" FontSize="11" TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center" />
-                </VerticalStackLayout>
-                <BoxView Grid.Column="5" BackgroundColor="{StaticResource SurfaceDivider}" Margin="0,6" />
-                <VerticalStackLayout Grid.Column="6" HorizontalOptions="Center" Spacing="2">
-                    <Label Text="{Binding Stats.Rejected}" FontFamily="OpenSansSemibold" FontSize="22" TextColor="{StaticResource StatusRejected}" HorizontalOptions="Center" />
-                    <Label Text="Rejected" FontSize="11" TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center" />
-                </VerticalStackLayout>
-            </Grid>
+            <!-- Skeleton (visible while loading) -->
+            <VerticalStackLayout x:Name="SkeletonContainer" IsVisible="{Binding IsBusy}" Spacing="0">
+                <Grid ColumnDefinitions="*,1,*,1,*,1,*" Padding="0,14">
+                    <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="6">
+                        <BoxView WidthRequest="28" HeightRequest="11" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Center" />
+                        <BoxView WidthRequest="40" HeightRequest="8" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <BoxView Grid.Column="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="0,6" />
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" Spacing="6">
+                        <BoxView WidthRequest="28" HeightRequest="11" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Center" />
+                        <BoxView WidthRequest="36" HeightRequest="8" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <BoxView Grid.Column="3" BackgroundColor="{StaticResource SurfaceDivider}" Margin="0,6" />
+                    <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center" Spacing="6">
+                        <BoxView WidthRequest="28" HeightRequest="11" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Center" />
+                        <BoxView WidthRequest="48" HeightRequest="8" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <BoxView Grid.Column="5" BackgroundColor="{StaticResource SurfaceDivider}" Margin="0,6" />
+                    <VerticalStackLayout Grid.Column="6" HorizontalOptions="Center" Spacing="6">
+                        <BoxView WidthRequest="28" HeightRequest="11" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Center" />
+                        <BoxView WidthRequest="42" HeightRequest="8" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+                <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
+                <BoxView WidthRequest="110" HeightRequest="9" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,10,16,8" HorizontalOptions="Start" />
+                <!-- 4 skeleton rows -->
+                <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
+                <Grid Padding="16,13" ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="7">
+                        <BoxView WidthRequest="130" HeightRequest="10" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Start" />
+                        <BoxView WidthRequest="100" HeightRequest="8" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Start" />
+                        <BoxView WidthRequest="70" HeightRequest="8" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Start" />
+                    </VerticalStackLayout>
+                    <BoxView Grid.Column="1" WidthRequest="58" HeightRequest="10" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" VerticalOptions="Start" Margin="0,2,0,0" />
+                </Grid>
+                <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
+                <Grid Padding="16,13" ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="7">
+                        <BoxView WidthRequest="115" HeightRequest="10" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Start" />
+                        <BoxView WidthRequest="90" HeightRequest="8" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Start" />
+                        <BoxView WidthRequest="80" HeightRequest="8" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Start" />
+                    </VerticalStackLayout>
+                    <BoxView Grid.Column="1" WidthRequest="70" HeightRequest="10" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" VerticalOptions="Start" Margin="0,2,0,0" />
+                </Grid>
+                <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
+                <Grid Padding="16,13" ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="7">
+                        <BoxView WidthRequest="140" HeightRequest="10" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Start" />
+                        <BoxView WidthRequest="85" HeightRequest="8" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Start" />
+                        <BoxView WidthRequest="65" HeightRequest="8" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Start" />
+                    </VerticalStackLayout>
+                    <BoxView Grid.Column="1" WidthRequest="52" HeightRequest="10" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" VerticalOptions="Start" Margin="0,2,0,0" />
+                </Grid>
+                <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
+                <Grid Padding="16,13" ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="7">
+                        <BoxView WidthRequest="120" HeightRequest="10" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Start" />
+                        <BoxView WidthRequest="95" HeightRequest="8" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Start" />
+                        <BoxView WidthRequest="75" HeightRequest="8" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" HorizontalOptions="Start" />
+                    </VerticalStackLayout>
+                    <BoxView Grid.Column="1" WidthRequest="62" HeightRequest="10" CornerRadius="4" BackgroundColor="{StaticResource SurfaceDivider}" VerticalOptions="Start" Margin="0,2,0,0" />
+                </Grid>
+                <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
+            </VerticalStackLayout>
 
-            <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
+            <!-- Real content (visible after loading) -->
+            <VerticalStackLayout IsVisible="{Binding IsNotBusy}" Spacing="0">
 
-            <Label Text="RECENT APPLICATIONS" Style="{StaticResource SectionHeaderStyle}" Padding="16,8,16,6" />
+                <Grid BackgroundColor="{StaticResource SurfaceCard}" ColumnDefinitions="*,1,*,1,*,1,*" Padding="0,14">
+                    <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="2">
+                        <Label Text="{Binding Stats.ActivePermits}" FontFamily="OpenSansSemibold" FontSize="22" TextColor="{StaticResource AccentAmber}" HorizontalOptions="Center" />
+                        <Label Text="Active" FontSize="11" TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <BoxView Grid.Column="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="0,6" />
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" Spacing="2">
+                        <Label Text="{Binding Stats.PendingReview}" FontFamily="OpenSansSemibold" FontSize="22" TextColor="{StaticResource StatusUnderReview}" HorizontalOptions="Center" />
+                        <Label Text="Pending" FontSize="11" TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <BoxView Grid.Column="3" BackgroundColor="{StaticResource SurfaceDivider}" Margin="0,6" />
+                    <VerticalStackLayout Grid.Column="4" HorizontalOptions="Center" Spacing="2">
+                        <Label Text="{Binding Stats.Approved}" FontFamily="OpenSansSemibold" FontSize="22" TextColor="{StaticResource StatusIssued}" HorizontalOptions="Center" />
+                        <Label Text="Approved" FontSize="11" TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <BoxView Grid.Column="5" BackgroundColor="{StaticResource SurfaceDivider}" Margin="0,6" />
+                    <VerticalStackLayout Grid.Column="6" HorizontalOptions="Center" Spacing="2">
+                        <Label Text="{Binding Stats.Rejected}" FontFamily="OpenSansSemibold" FontSize="22" TextColor="{StaticResource StatusRejected}" HorizontalOptions="Center" />
+                        <Label Text="Rejected" FontSize="11" TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Grid>
 
-            <CollectionView ItemsSource="{Binding RecentApplications}" SelectionMode="None">
-                <CollectionView.ItemsLayout>
-                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="0" />
-                </CollectionView.ItemsLayout>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <VerticalStackLayout BackgroundColor="{StaticResource SurfaceCard}">
-                            <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
-                            <Grid Padding="16,11" ColumnDefinitions="*,Auto">
-                                <Grid.GestureRecognizers>
-                                    <TapGestureRecognizer
-                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DashboardViewModel}}, Path=ViewApplicationCommand}"
-                                        CommandParameter="{Binding .}" />
-                                </Grid.GestureRecognizers>
-                                <VerticalStackLayout Grid.Column="0" Spacing="3">
-                                    <Label Text="{Binding ReferenceNumber}" FontFamily="OpenSansSemibold" FontSize="13" TextColor="{StaticResource TextPrimary}" />
-                                    <Label Text="{Binding CompanyName}" FontSize="12" TextColor="{StaticResource TextSecondary}" />
-                                    <Label Text="{Binding BlockNumber}" FontSize="11" TextColor="{StaticResource TextMuted}" />
-                                </VerticalStackLayout>
-                                <HorizontalStackLayout Grid.Column="1" VerticalOptions="Start" Spacing="4" Margin="0,2,0,0">
-                                    <Ellipse WidthRequest="7" HeightRequest="7" Fill="{Binding Status, Converter={StaticResource StatusToColorConverter}}" VerticalOptions="Center" />
-                                    <Label Text="{Binding Status, Converter={StaticResource StatusToStringConverter}}" TextColor="{Binding Status, Converter={StaticResource StatusToColorConverter}}" FontFamily="OpenSansSemibold" FontSize="11" VerticalOptions="Center" />
-                                </HorizontalStackLayout>
-                            </Grid>
-                        </VerticalStackLayout>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+                <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
 
-            <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
+                <Label Text="RECENT APPLICATIONS" Style="{StaticResource SectionHeaderStyle}" Padding="16,8,16,6" />
+
+                <CollectionView ItemsSource="{Binding RecentApplications}" SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="0" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <VerticalStackLayout BackgroundColor="{StaticResource SurfaceCard}">
+                                <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
+                                <controls:TappableRow
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DashboardViewModel}}, Path=ViewApplicationCommand}"
+                                    CommandParameter="{Binding .}">
+                                    <Grid Padding="16,11" ColumnDefinitions="*,Auto">
+                                        <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                            <Label Text="{Binding ReferenceNumber}" FontFamily="OpenSansSemibold" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                                            <Label Text="{Binding CompanyName}" FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                                            <Label Text="{Binding BlockNumber}" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                                        </VerticalStackLayout>
+                                        <HorizontalStackLayout Grid.Column="1" VerticalOptions="Start" Spacing="4" Margin="0,2,0,0">
+                                            <Ellipse WidthRequest="7" HeightRequest="7" Fill="{Binding Status, Converter={StaticResource StatusToColorConverter}}" VerticalOptions="Center" />
+                                            <Label Text="{Binding Status, Converter={StaticResource StatusToStringConverter}}" TextColor="{Binding Status, Converter={StaticResource StatusToColorConverter}}" FontFamily="OpenSansSemibold" FontSize="11" VerticalOptions="Center" />
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </controls:TappableRow>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
+
+            </VerticalStackLayout>
 
         </VerticalStackLayout>
     </ScrollView>

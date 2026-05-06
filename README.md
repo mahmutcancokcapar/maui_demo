@@ -6,6 +6,28 @@ This project was built as a portfolio demonstration of production-level .NET MAU
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="assets/images/dashboard.png" width="22%" />
+  &nbsp;
+  <img src="assets/images/applications.png" width="22%" />
+  &nbsp;
+  <img src="assets/images/application-detail.png" width="22%" />
+  &nbsp;
+  <img src="assets/images/profile.png" width="22%" />
+</p>
+
+<p align="center">
+  <img src="assets/images/new-application-step1.png" width="22%" />
+  &nbsp;
+  <img src="assets/images/new-application-step2.png" width="22%" />
+  &nbsp;
+  <img src="assets/images/new-application-step3.png" width="22%" />
+</p>
+
+---
+
 ## Features
 
 - **Login screen** with mock credential validation and loading state

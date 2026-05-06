@@ -12,7 +12,7 @@
             Spacing="0"
             VerticalOptions="Center">
 
-            <VerticalStackLayout Spacing="8" Margin="0,0,0,48">
+            <VerticalStackLayout x:Name="LogoSection" Spacing="8" Margin="0,0,0,48">
                 <Label
                     Text="NPMS"
                     FontFamily="OpenSansSemibold"
@@ -28,7 +28,7 @@
                     HorizontalTextAlignment="Center" />
             </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="12">
+            <VerticalStackLayout x:Name="FormSection" Spacing="12">
 
                 <Border
                     BackgroundColor="Transparent"
@@ -82,12 +82,6 @@
                     HorizontalOptions="Center"
                     Margin="0,8,0,0" />
 
-                <Button
-                    Text="Forgot password?"
-                    Style="{StaticResource TextButtonStyle}"
-                    TextColor="#64748B"
-                    HorizontalOptions="Center"
-                    Margin="0,8,0,0" />
 
             </VerticalStackLayout>
 

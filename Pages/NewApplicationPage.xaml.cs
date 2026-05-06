@@ -14,6 +14,17 @@ public partial class NewApplicationPage : ContentPage
         BindingContext = viewModel;
     }
 
+    protected override async void OnAppearing()
+    {
+        Opacity = 0;
+        TranslationY = 14;
+        base.OnAppearing();
+
+        await Task.WhenAll(
+            this.FadeToAsync(1, 220),
+            this.TranslateToAsync(0, 0, 220, Easing.CubicOut));
+    }
+
     private void OnExplorationTapped(object? sender, TappedEventArgs e)
         => _viewModel.SelectType(PermitType.ExplorationLicense);
 

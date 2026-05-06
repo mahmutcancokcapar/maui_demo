@@ -13,9 +13,15 @@ public partial class ProfilePage : ContentPage
         BindingContext = viewModel;
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
+        Opacity = 0;
+        TranslationY = 14;
         base.OnAppearing();
         _viewModel.LoadCommand.Execute(null);
+
+        await Task.WhenAll(
+            this.FadeToAsync(1, 220),
+            this.TranslateToAsync(0, 0, 220, Easing.CubicOut));
     }
 }

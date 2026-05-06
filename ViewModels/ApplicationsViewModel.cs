@@ -49,6 +49,7 @@ public sealed partial class ApplicationsViewModel : BaseViewModel
 
         try
         {
+            await Task.Delay(650);
             _allApplications = await _applicationService.GetApplicationsAsync();
             ApplyFilter();
         }
