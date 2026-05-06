@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="NavyPrimary">#0D1B2A</Color>
+    <Color x:Key="NavySecondary">#1A3A5C</Color>
+    <Color x:Key="AccentAmber">#E8A020</Color>
+    <Color x:Key="AccentAmberDark">#C4851A</Color>
+
+    <Color x:Key="SurfaceBackground">#F5F7FA</Color>
+    <Color x:Key="SurfaceCard">#FFFFFF</Color>
+    <Color x:Key="SurfaceDivider">#E2E8F0</Color>
+
+    <Color x:Key="TextPrimary">#0D1B2A</Color>
+    <Color x:Key="TextSecondary">#64748B</Color>
+    <Color x:Key="TextMuted">#94A3B8</Color>
+    <Color x:Key="TextOnDark">#FFFFFF</Color>
+
+    <Color x:Key="StatusSubmitted">#3498DB</Color>
+    <Color x:Key="StatusUnderReview">#F39C12</Color>
+    <Color x:Key="StatusAuthorityApproval">#9B59B6</Color>
+    <Color x:Key="StatusIssued">#2ECC71</Color>
+    <Color x:Key="StatusRejected">#E74C3C</Color>
+
+    <Color x:Key="StatusSubmittedBg">#EBF5FB</Color>
+    <Color x:Key="StatusUnderReviewBg">#FEF9E7</Color>
+    <Color x:Key="StatusAuthorityApprovalBg">#F5EEF8</Color>
+    <Color x:Key="StatusIssuedBg">#EAFAF1</Color>
+    <Color x:Key="StatusRejectedBg">#FDEDEC</Color>
+
+    <Color x:Key="StepActive">#E8A020</Color>
+    <Color x:Key="StepCompleted">#0D1B2A</Color>
+    <Color x:Key="StepPending">#CBD5E1</Color>
+
+</ResourceDictionary>

@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="maui_demo.Pages.NewApplicationPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:maui_demo.Models"
+    Title="New Application"
+    BackgroundColor="{StaticResource SurfaceCard}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <VerticalStackLayout Grid.Row="0" BackgroundColor="{StaticResource NavyPrimary}" Padding="16,10,16,12" Spacing="8">
+            <Label
+                Text="{Binding CurrentStep, StringFormat='Step {0} of 3'}"
+                FontFamily="OpenSansSemibold" FontSize="12"
+                TextColor="{StaticResource AccentAmber}" />
+            <Grid ColumnDefinitions="*,6,*,6,*" HeightRequest="4" ColumnSpacing="0">
+                <BoxView Grid.Column="0" CornerRadius="2"
+                    BackgroundColor="{StaticResource AccentAmber}" />
+                <BoxView Grid.Column="2" CornerRadius="2"
+                    BackgroundColor="{Binding IsStep2OrMore, Converter={StaticResource BoolToStepColorConverter}}" />
+                <BoxView Grid.Column="4" CornerRadius="2"
+                    BackgroundColor="{Binding IsStep3, Converter={StaticResource BoolToStepColorConverter}}" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*,*">
+                <Label Grid.Column="0" Text="Type" FontSize="10"
+                    TextColor="{Binding IsStep1, Converter={StaticResource BoolToStepTextColorConverter}}"
+                    HorizontalOptions="Start" />
+                <Label Grid.Column="1" Text="Details" FontSize="10"
+                    TextColor="{Binding IsStep2OrMore, Converter={StaticResource BoolToStepTextColorConverter}}"
+                    HorizontalOptions="Center" />
+                <Label Grid.Column="2" Text="Review" FontSize="10"
+                    TextColor="{Binding IsStep3, Converter={StaticResource BoolToStepTextColorConverter}}"
+                    HorizontalOptions="End" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Step 1: Select Type -->
+                <VerticalStackLayout IsVisible="{Binding IsStep1}" BackgroundColor="{StaticResource SurfaceCard}" Spacing="0">
+                    <VerticalStackLayout Padding="16,14,16,8" Spacing="3">
+                        <Label Text="Select Permit Type" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource TextPrimary}" />
+                        <Label Text="Choose the category for your permit application" FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,0" />
+
+                    <Grid Padding="16,12" ColumnDefinitions="Auto,*,Auto">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnExplorationTapped" />
+                        </Grid.GestureRecognizers>
+                        <Ellipse Grid.Column="0" WidthRequest="20" HeightRequest="20" VerticalOptions="Center"
+                            Fill="{Binding SelectedType, Converter={StaticResource TypeRadioFillConverter}, ConverterParameter='ExplorationLicense'}"
+                            Stroke="{Binding SelectedType, Converter={StaticResource TypeBorderConverter}, ConverterParameter='ExplorationLicense'}"
+                            StrokeThickness="2" />
+                        <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0" Spacing="2">
+                            <Label Text="Exploration License" FontFamily="OpenSansSemibold" FontSize="14" TextColor="{StaticResource TextPrimary}" />
+                            <Label Text="Seismic survey and exploration rights in designated block" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,0,0,0" />
+
+                    <Grid Padding="16,12" ColumnDefinitions="Auto,*,Auto">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnProductionTapped" />
+                        </Grid.GestureRecognizers>
+                        <Ellipse Grid.Column="0" WidthRequest="20" HeightRequest="20" VerticalOptions="Center"
+                            Fill="{Binding SelectedType, Converter={StaticResource TypeRadioFillConverter}, ConverterParameter='ProductionLicense'}"
+                            Stroke="{Binding SelectedType, Converter={StaticResource TypeBorderConverter}, ConverterParameter='ProductionLicense'}"
+                            StrokeThickness="2" />
+                        <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0" Spacing="2">
+                            <Label Text="Production License" FontFamily="OpenSansSemibold" FontSize="14" TextColor="{StaticResource TextPrimary}" />
+                            <Label Text="Extraction and production operations in an approved area" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,0,0,0" />
+
+                    <Grid Padding="16,12" ColumnDefinitions="Auto,*,Auto">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTransferTapped" />
+                        </Grid.GestureRecognizers>
+                        <Ellipse Grid.Column="0" WidthRequest="20" HeightRequest="20" VerticalOptions="Center"
+                            Fill="{Binding SelectedType, Converter={StaticResource TypeRadioFillConverter}, ConverterParameter='TransferOfRights'}"
+                            Stroke="{Binding SelectedType, Converter={StaticResource TypeBorderConverter}, ConverterParameter='TransferOfRights'}"
+                            StrokeThickness="2" />
+                        <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0" Spacing="2">
+                            <Label Text="Transfer of Rights" FontFamily="OpenSansSemibold" FontSize="14" TextColor="{StaticResource TextPrimary}" />
+                            <Label Text="Transfer existing license rights to another eligible entity" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Step 2: Details -->
+                <VerticalStackLayout IsVisible="{Binding IsStep2}" BackgroundColor="{StaticResource SurfaceCard}" Spacing="0">
+                    <VerticalStackLayout Padding="16,14,16,8" Spacing="3">
+                        <Label Text="Application Details" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource TextPrimary}" />
+                        <Label Text="Provide the block, location and area information" FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,0" />
+
+                    <VerticalStackLayout Padding="16,12,16,0" Spacing="4">
+                        <Label Text="BLOCK NUMBER" FontFamily="OpenSansSemibold" FontSize="10" TextColor="{StaticResource TextMuted}" />
+                        <Entry Style="{StaticResource FormEntryStyle}"
+                            Text="{Binding BlockNumber}"
+                            Placeholder="e.g. UAE-BLK-14" />
+                    </VerticalStackLayout>
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,8,0,0" />
+
+                    <VerticalStackLayout Padding="16,12,16,0" Spacing="4">
+                        <Label Text="LOCATION DESCRIPTION" FontFamily="OpenSansSemibold" FontSize="10" TextColor="{StaticResource TextMuted}" />
+                        <Entry Style="{StaticResource FormEntryStyle}"
+                            Text="{Binding Location}"
+                            Placeholder="e.g. Abu Dhabi Offshore, Zone 4" />
+                    </VerticalStackLayout>
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,8,0,0" />
+
+                    <VerticalStackLayout Padding="16,12,16,12" Spacing="4">
+                        <Label Text="AREA (KM²)" FontFamily="OpenSansSemibold" FontSize="10" TextColor="{StaticResource TextMuted}" />
+                        <Entry Style="{StaticResource FormEntryStyle}"
+                            Text="{Binding AreaText}"
+                            Placeholder="e.g. 450.0"
+                            Keyboard="Numeric" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Step 3: Review -->
+                <VerticalStackLayout IsVisible="{Binding IsStep3}" Spacing="0">
+                    <Label Text="REVIEW YOUR APPLICATION" Style="{StaticResource SectionHeaderStyle}" Padding="16,10,16,6" />
+
+                    <VerticalStackLayout BackgroundColor="{StaticResource SurfaceCard}" Spacing="0">
+                        <Grid Padding="16,12" ColumnDefinitions="*,*">
+                            <Label Grid.Column="0" Text="TYPE" FontFamily="OpenSansSemibold" FontSize="10" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding SelectedTypeDisplayName}" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                        </Grid>
+                        <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,0" />
+                        <Grid Padding="16,12" ColumnDefinitions="*,*">
+                            <Label Grid.Column="0" Text="BLOCK" FontFamily="OpenSansSemibold" FontSize="10" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding BlockNumber}" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                        </Grid>
+                        <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,0" />
+                        <Grid Padding="16,12" ColumnDefinitions="*,*">
+                            <Label Grid.Column="0" Text="LOCATION" FontFamily="OpenSansSemibold" FontSize="10" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding Location}" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                        </Grid>
+                        <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,0" />
+                        <Grid Padding="16,12" ColumnDefinitions="*,*">
+                            <Label Grid.Column="0" Text="AREA (KM²)" FontFamily="OpenSansSemibold" FontSize="10" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding AreaText}" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <BoxView HeightRequest="8" BackgroundColor="{StaticResource SurfaceCard}" />
+
+                    <VerticalStackLayout BackgroundColor="#EBF4FB" Padding="14,12" Spacing="4">
+                        <Label Text="By submitting, you confirm this application is accurate and compliant with UAE petroleum regulations." FontSize="12" TextColor="#1A5276" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+
+                    <BoxView HeightRequest="16" BackgroundColor="{StaticResource SurfaceCard}" />
+
+                    <Button
+                        Text="Submit Application"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Command="{Binding SubmitCommand}"
+                        Margin="16,0"
+                        IsVisible="{Binding Submitted, Converter={StaticResource InverseBoolConverter}}" />
+
+                    <ActivityIndicator
+                        IsRunning="{Binding IsBusy}"
+                        IsVisible="{Binding IsBusy}"
+                        Color="{StaticResource AccentAmber}"
+                        HorizontalOptions="Center"
+                        Margin="0,8" />
+
+                    <Label
+                        Text="Application submitted successfully!"
+                        FontFamily="OpenSansSemibold"
+                        FontSize="14"
+                        TextColor="{StaticResource StatusIssued}"
+                        HorizontalOptions="Center"
+                        Margin="0,8"
+                        IsVisible="{Binding Submitted}" />
+
+                    <BoxView HeightRequest="24" BackgroundColor="{StaticResource SurfaceCard}" />
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="2" BackgroundColor="{StaticResource SurfaceCard}" Spacing="0">
+            <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
+            <Grid Padding="16,10" ColumnDefinitions="*,12,*">
+                <Button Grid.Column="0"
+                    Text="Back"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Command="{Binding BackCommand}"
+                    IsVisible="{Binding CanGoBack}" />
+                <Button Grid.Column="0"
+                    Text="Cancel"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Command="{Binding CancelCommand}"
+                    IsVisible="{Binding CanGoBack, Converter={StaticResource InverseBoolConverter}}" />
+                <Button Grid.Column="2"
+                    Text="Next"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Command="{Binding NextCommand}"
+                    IsVisible="{Binding IsStep3, Converter={StaticResource InverseBoolConverter}}" />
+            </Grid>
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

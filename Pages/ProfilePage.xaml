@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="maui_demo.Pages.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource SurfaceCard}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <Grid BackgroundColor="{StaticResource NavyPrimary}" Padding="16,36,16,18" ColumnDefinitions="Auto,*">
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="{StaticResource AccentAmber}"
+                    StrokeShape="RoundRectangle 28"
+                    Stroke="Transparent"
+                    WidthRequest="56"
+                    HeightRequest="56"
+                    VerticalOptions="Center">
+                    <Label
+                        Text="{Binding UserInitials}"
+                        FontFamily="OpenSansSemibold"
+                        FontSize="20"
+                        TextColor="White"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" Margin="14,0,0,0" Spacing="3" VerticalOptions="Center">
+                    <Label
+                        Text="{Binding User.FullName}"
+                        FontFamily="OpenSansSemibold"
+                        FontSize="16"
+                        TextColor="{StaticResource TextOnDark}" />
+                    <Label
+                        Text="{Binding User.Role}"
+                        FontSize="11"
+                        TextColor="#94A3B8" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <BoxView HeightRequest="8" BackgroundColor="{StaticResource SurfaceCard}" />
+
+            <Label Text="ACCOUNT" Style="{StaticResource SectionHeaderStyle}" Padding="16,10,16,0" />
+
+            <VerticalStackLayout BackgroundColor="{StaticResource SurfaceCard}" Spacing="0">
+
+                <Grid Padding="16,12" ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label Text="EMAIL" FontFamily="OpenSansSemibold" FontSize="10" TextColor="{StaticResource TextMuted}" />
+                        <Label Text="{Binding User.Email}" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                    </VerticalStackLayout>
+                </Grid>
+                <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,0" />
+
+                <Grid Padding="16,12" ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label Text="DEPARTMENT" FontFamily="OpenSansSemibold" FontSize="10" TextColor="{StaticResource TextMuted}" />
+                        <Label Text="{Binding User.Department}" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                    </VerticalStackLayout>
+                </Grid>
+                <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,0" />
+
+                <Grid Padding="16,12" ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label Text="ROLE" FontFamily="OpenSansSemibold" FontSize="10" TextColor="{StaticResource TextMuted}" />
+                        <Label Text="{Binding User.Role}" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                    </VerticalStackLayout>
+                </Grid>
+
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="8" BackgroundColor="{StaticResource SurfaceCard}" />
+
+            <Label Text="SYSTEM" Style="{StaticResource SectionHeaderStyle}" Padding="16,10,16,0" />
+
+            <VerticalStackLayout BackgroundColor="{StaticResource SurfaceCard}" Spacing="0">
+
+                <Grid Padding="16,12" ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="Version" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                    <Label Grid.Column="1" Text="1.0.0 (Demo)" FontSize="13" TextColor="{StaticResource TextSecondary}" />
+                </Grid>
+                <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,0" />
+
+                <Grid Padding="16,12" ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="Platform" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                    <Label Grid.Column="1" Text=".NET MAUI 10" FontSize="13" TextColor="{StaticResource TextSecondary}" />
+                </Grid>
+                <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,0" />
+
+                <Grid Padding="16,12" ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="Environment" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                    <Label Grid.Column="1" Text="Demo" FontSize="13" TextColor="{StaticResource TextSecondary}" />
+                </Grid>
+
+            </VerticalStackLayout>
+
+            <BoxView HeightRequest="8" BackgroundColor="{StaticResource SurfaceCard}" />
+
+            <Button
+                Text="Sign Out"
+                Command="{Binding SignOutCommand}"
+                BackgroundColor="{StaticResource SurfaceCard}"
+                TextColor="{StaticResource StatusRejected}"
+                BorderColor="{StaticResource StatusRejected}"
+                BorderWidth="1"
+                FontFamily="OpenSansSemibold"
+                FontSize="14"
+                HeightRequest="52"
+                CornerRadius="0"
+                HorizontalOptions="Fill" />
+
+            <BoxView HeightRequest="24" BackgroundColor="{StaticResource SurfaceCard}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

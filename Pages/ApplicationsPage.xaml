@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="maui_demo.Pages.ApplicationsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:maui_demo.ViewModels"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource SurfaceCard}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <VerticalStackLayout Grid.Row="0" BackgroundColor="{StaticResource NavyPrimary}" Padding="16,36,16,10" Spacing="6">
+            <Label Text="Applications" FontFamily="OpenSansSemibold" FontSize="17" TextColor="{StaticResource TextOnDark}" />
+            <Border BackgroundColor="#1A3A5C" StrokeShape="RoundRectangle 8" Stroke="Transparent" Padding="10,0" HeightRequest="36">
+                <SearchBar
+                    Text="{Binding SearchText}"
+                    Placeholder="Search reference, company, block..."
+                    PlaceholderColor="#64748B"
+                    TextColor="{StaticResource TextOnDark}"
+                    BackgroundColor="Transparent"
+                    FontSize="12"
+                    HeightRequest="36" />
+            </Border>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" BackgroundColor="{StaticResource SurfaceCard}" Spacing="0">
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <HorizontalStackLayout Padding="14,8" Spacing="6">
+                    <Button Text="All" Command="{Binding SetFilterCommand}" CommandParameter="All"
+                        BackgroundColor="{Binding ActiveFilter, Converter={StaticResource FilterChipBgConverter}, ConverterParameter='All'}"
+                        TextColor="{Binding ActiveFilter, Converter={StaticResource FilterChipTextConverter}, ConverterParameter='All'}"
+                        BorderColor="{Binding ActiveFilter, Converter={StaticResource FilterChipBorderConverter}, ConverterParameter='All'}"
+                        FontFamily="OpenSansSemibold" FontSize="11" HeightRequest="28" CornerRadius="14" Padding="12,0" BorderWidth="1" />
+                    <Button Text="Submitted" Command="{Binding SetFilterCommand}" CommandParameter="Submitted"
+                        BackgroundColor="{Binding ActiveFilter, Converter={StaticResource FilterChipBgConverter}, ConverterParameter='Submitted'}"
+                        TextColor="{Binding ActiveFilter, Converter={StaticResource FilterChipTextConverter}, ConverterParameter='Submitted'}"
+                        BorderColor="{Binding ActiveFilter, Converter={StaticResource FilterChipBorderConverter}, ConverterParameter='Submitted'}"
+                        FontFamily="OpenSansSemibold" FontSize="11" HeightRequest="28" CornerRadius="14" Padding="12,0" BorderWidth="1" />
+                    <Button Text="Under Review" Command="{Binding SetFilterCommand}" CommandParameter="Under Review"
+                        BackgroundColor="{Binding ActiveFilter, Converter={StaticResource FilterChipBgConverter}, ConverterParameter='Under Review'}"
+                        TextColor="{Binding ActiveFilter, Converter={StaticResource FilterChipTextConverter}, ConverterParameter='Under Review'}"
+                        BorderColor="{Binding ActiveFilter, Converter={StaticResource FilterChipBorderConverter}, ConverterParameter='Under Review'}"
+                        FontFamily="OpenSansSemibold" FontSize="11" HeightRequest="28" CornerRadius="14" Padding="12,0" BorderWidth="1" />
+                    <Button Text="Auth. Approval" Command="{Binding SetFilterCommand}" CommandParameter="Authority Approval"
+                        BackgroundColor="{Binding ActiveFilter, Converter={StaticResource FilterChipBgConverter}, ConverterParameter='Authority Approval'}"
+                        TextColor="{Binding ActiveFilter, Converter={StaticResource FilterChipTextConverter}, ConverterParameter='Authority Approval'}"
+                        BorderColor="{Binding ActiveFilter, Converter={StaticResource FilterChipBorderConverter}, ConverterParameter='Authority Approval'}"
+                        FontFamily="OpenSansSemibold" FontSize="11" HeightRequest="28" CornerRadius="14" Padding="12,0" BorderWidth="1" />
+                    <Button Text="Issued" Command="{Binding SetFilterCommand}" CommandParameter="Issued"
+                        BackgroundColor="{Binding ActiveFilter, Converter={StaticResource FilterChipBgConverter}, ConverterParameter='Issued'}"
+                        TextColor="{Binding ActiveFilter, Converter={StaticResource FilterChipTextConverter}, ConverterParameter='Issued'}"
+                        BorderColor="{Binding ActiveFilter, Converter={StaticResource FilterChipBorderConverter}, ConverterParameter='Issued'}"
+                        FontFamily="OpenSansSemibold" FontSize="11" HeightRequest="28" CornerRadius="14" Padding="12,0" BorderWidth="1" />
+                    <Button Text="Rejected" Command="{Binding SetFilterCommand}" CommandParameter="Rejected"
+                        BackgroundColor="{Binding ActiveFilter, Converter={StaticResource FilterChipBgConverter}, ConverterParameter='Rejected'}"
+                        TextColor="{Binding ActiveFilter, Converter={StaticResource FilterChipTextConverter}, ConverterParameter='Rejected'}"
+                        BorderColor="{Binding ActiveFilter, Converter={StaticResource FilterChipBorderConverter}, ConverterParameter='Rejected'}"
+                        FontFamily="OpenSansSemibold" FontSize="11" HeightRequest="28" CornerRadius="14" Padding="12,0" BorderWidth="1" />
+                </HorizontalStackLayout>
+            </ScrollView>
+            <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="2">
+
+            <CollectionView ItemsSource="{Binding Applications}" SelectionMode="None" Margin="0,8,0,0">
+                <CollectionView.Footer>
+                    <BoxView HeightRequest="80" BackgroundColor="Transparent" />
+                </CollectionView.Footer>
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="6" Margin="0,60,0,0">
+                        <Label Text="No applications found" FontFamily="OpenSansSemibold" FontSize="15" TextColor="{StaticResource TextPrimary}" HorizontalOptions="Center" />
+                        <Label Text="Adjust your filter or search term" FontSize="12" TextColor="{StaticResource TextSecondary}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="0" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout BackgroundColor="{StaticResource SurfaceCard}">
+                            <Grid Padding="16,12" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="3">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ApplicationsViewModel}}, Path=SelectApplicationCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+                                <Label Grid.Row="0" Grid.Column="0"
+                                    Text="{Binding ReferenceNumber}"
+                                    FontFamily="OpenSansSemibold" FontSize="14"
+                                    TextColor="{StaticResource TextPrimary}" />
+                                <Border Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
+                                    BackgroundColor="{Binding Status, Converter={StaticResource StatusToBgColorConverter}}"
+                                    StrokeShape="RoundRectangle 10" Stroke="Transparent"
+                                    Padding="8,3" VerticalOptions="Start">
+                                    <Label
+                                        Text="{Binding Status, Converter={StaticResource StatusToStringConverter}}"
+                                        TextColor="{Binding Status, Converter={StaticResource StatusToColorConverter}}"
+                                        FontFamily="OpenSansSemibold" FontSize="10" />
+                                </Border>
+                                <Label Grid.Row="1" Grid.Column="0"
+                                    Text="{Binding CompanyName}"
+                                    FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                                <HorizontalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Spacing="8">
+                                    <Label Text="{Binding BlockNumber}" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                                    <Label Text="·" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                                    <Label Text="{Binding Type, Converter={StaticResource PermitTypeToStringConverter}}" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                            <BoxView HeightRequest="1" BackgroundColor="{StaticResource SurfaceDivider}" Margin="16,0,0,0" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button
+                Text="+"
+                FontSize="24"
+                FontFamily="OpenSansSemibold"
+                BackgroundColor="{StaticResource AccentAmber}"
+                TextColor="White"
+                WidthRequest="56"
+                HeightRequest="56"
+                CornerRadius="28"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="0,0,16,16"
+                Command="{Binding NewApplicationCommand}">
+                <Button.Shadow>
+                    <Shadow Brush="{StaticResource AccentAmber}" Offset="0,4" Radius="10" Opacity="0.45" />
+                </Button.Shadow>
+            </Button>
+
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="{StaticResource AccentAmber}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

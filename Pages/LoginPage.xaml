@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="maui_demo.Pages.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{StaticResource NavyPrimary}">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="32,60,32,32"
+            Spacing="0"
+            VerticalOptions="Center">
+
+            <VerticalStackLayout Spacing="8" Margin="0,0,0,48">
+                <Label
+                    Text="NPMS"
+                    FontFamily="OpenSansSemibold"
+                    FontSize="42"
+                    TextColor="{StaticResource TextOnDark}"
+                    HorizontalOptions="Center" />
+                <Label
+                    Text="Natural Resources Management System"
+                    FontFamily="OpenSansRegular"
+                    FontSize="13"
+                    TextColor="#94A3B8"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="12">
+
+                <Border
+                    BackgroundColor="Transparent"
+                    StrokeShape="RoundRectangle 8"
+                    Stroke="#1A3A5C"
+                    StrokeThickness="1.5"
+                    Padding="14,0">
+                    <Entry
+                        Style="{StaticResource FormEntryStyle}"
+                        Text="{Binding Email}"
+                        Placeholder="Email address"
+                        PlaceholderColor="#64748B"
+                        TextColor="{StaticResource TextOnDark}"
+                        Keyboard="Email"
+                        ReturnType="Next" />
+                </Border>
+
+                <Border
+                    BackgroundColor="Transparent"
+                    StrokeShape="RoundRectangle 8"
+                    Stroke="#1A3A5C"
+                    StrokeThickness="1.5"
+                    Padding="14,0">
+                    <Entry
+                        Style="{StaticResource FormEntryStyle}"
+                        Text="{Binding Password}"
+                        Placeholder="Password"
+                        PlaceholderColor="#64748B"
+                        TextColor="{StaticResource TextOnDark}"
+                        IsPassword="True"
+                        ReturnType="Done" />
+                </Border>
+
+                <Label
+                    Text="{Binding ErrorMessage}"
+                    TextColor="{StaticResource StatusRejected}"
+                    FontSize="13"
+                    IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}"
+                    Margin="4,0,0,0" />
+
+                <Button
+                    Text="Sign In"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Command="{Binding SignInCommand}"
+                    Margin="0,8,0,0" />
+
+                <ActivityIndicator
+                    IsRunning="{Binding IsBusy}"
+                    IsVisible="{Binding IsBusy}"
+                    Color="{StaticResource AccentAmber}"
+                    HorizontalOptions="Center"
+                    Margin="0,8,0,0" />
+
+                <Button
+                    Text="Forgot password?"
+                    Style="{StaticResource TextButtonStyle}"
+                    TextColor="#64748B"
+                    HorizontalOptions="Center"
+                    Margin="0,8,0,0" />
+
+            </VerticalStackLayout>
+
+            <Label
+                Text="Secure access for authorized personnel only"
+                FontSize="11"
+                TextColor="#475569"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                Margin="0,48,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
